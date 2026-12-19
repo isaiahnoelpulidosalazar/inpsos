@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHCSS (ShorthandCSS) – Style with Class Names, No CSS Files</title>
+<meta name="description" content="SHCSS turns shorthand classes like bc-[red] into real CSS at runtime. One script, responsive breakpoints, hover and pseudo-element support, plus a copy-paste AI prompt. Free.">
+<link rel="canonical" href="https://inpsstudio.com/apps/shcss">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Isaiah Noel Pulido Salazar">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://inpsstudio.com/apps/shcss">
+<meta property="og:title" content="SHCSS – Write CSS as Class Names | inpsStudio">
+<meta property="og:description" content="SHCSS turns shorthand classes like bc-[red] into real CSS at runtime. One script, responsive breakpoints, hover and pseudo-element support, plus a copy-paste AI prompt. Free.">
+<meta property="og:image" content="https://inpsstudio.com/banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="inpsStudio logo above the text: A digital archive of the tech projects I build">
+<meta property="og:site_name" content="inpsStudio">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://inpsstudio.com/apps/shcss">
+<meta name="twitter:title" content="SHCSS – Write CSS as Class Names | inpsStudio">
+<meta name="twitter:description" content="SHCSS turns shorthand classes like bc-[red] into real CSS at runtime. One script, responsive breakpoints, hover and pseudo-element support, plus a copy-paste AI prompt. Free.">
+<meta name="twitter:image" content="https://inpsstudio.com/banner.png">
+<meta name="twitter:image:alt" content="inpsStudio logo above the text: A digital archive of the tech projects I build">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://inpsstudio.com/apps/shcss#app",
+      "name": "SHCSS",
+      "alternateName": "ShorthandCSS",
+      "description": "SHCSS turns shorthand classes like bc-[red] into real CSS at runtime. One script, responsive breakpoints, hover and pseudo-element support, plus a copy-paste AI prompt. Free.",
+      "url": "https://inpsstudio.com/apps/shcss",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (web browser)",
+      "softwareVersion": "1.1.0",
+      "downloadUrl": "https://inpsstudio.com/tools/shcss.js",
+      "image": "https://inpsstudio.com/banner.png",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Isaiah Noel Pulido Salazar",
+        "url": "https://inpsstudio.com/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "inpsStudio",
+        "url": "https://inpsstudio.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "inpsStudio",
+          "item": "https://inpsstudio.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SHCSS",
+          "item": "https://inpsstudio.com/apps/shcss"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is SHCSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SHCSS (ShorthandCSS) is a small JavaScript file that reads shorthand class names such as bc-[red] or tablet:hover:bc-[green] and turns them into real CSS at runtime, so you don't have to write or maintain a stylesheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install SHCSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add one script tag to the head of your page: \u003cscript src=\"https://inpsstudio.com/tools/shcss.js\">\u003c/script>. Don't use defer, so styles apply before the first paint. There is no build step and no dependency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do breakpoints work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prefix any class with mobile: (up to 767px) or tablet: (768px to 1023px). Classes with no prefix always apply and act as your desktop default. You can change both breakpoints with window.SHCSS_CONFIG before the script loads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a CSS property has no shorthand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the full property name in camelCase, for example aspectRatio-[16/9] or textWrap-[balance]. Vendor prefixes (webkitBackgroundClip-[text]) and custom properties (--brand-[#e11d48]) work too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI models use SHCSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SHCSS was designed for it. Paste the AI prompt from this page into a model's instructions and it will style pages with SHCSS classes only, producing a single HTML file with no separate CSS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SHCSS work with dynamically added elements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SHCSS watches the document with a MutationObserver, so classes added later by JavaScript or a UI framework are picked up and styled automatically. The one thing a class cannot express is @keyframes, which still needs a small style block."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="https://inpsstudio.com/tools/shcss.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="m-[0] bc-[var(--bg)] c-[var(--fg)] ff-[var(--sans)] fs-[16px] lh-[1.65] ov-[auto] webkitFontSmoothing-[antialiased]">
+<div id="bar" class="pos-[fixed] t-[0] l-[0] w-[100%] h-[3px] z-[60] bgi-[var(--grad)] tf-[scaleX(0)] transformOrigin-[left] pe-[none]"></div>
+<a class="pos-[absolute] l-[-999px] t-[0] bc-[var(--ac)] c-[white] p-[.5rem_1rem] z-[70] focus:l-[1rem] focus:t-[1rem]" href="#main">Skip to content</a>
+
+<header class="pos-[sticky] t-[0] z-[50] bflt-[blur(14px)_saturate(160%)] webkitBackdropFilter-[blur(14px)_saturate(160%)] bc-[var(--nav)] bdb-[1px_solid_var(--line)]">
+<div class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] d-[flex] ai-[center] g-[1rem] pt-[.65rem] pb-[.65rem] mobile:fxw-[wrap] mobile:g-[.4rem]">
+<a href="#top" class="d-[flex] ai-[center] g-[.6rem] td-[none] c-[var(--fg)] ff-[var(--disp)] fw-[800] fs-[1.25rem] ls-[-.02em]"><span class="d-[grid] pi-[center] w-[30px] h-[30px] rad-[9px] bgi-[var(--grad)] c-[white] ff-[var(--mono)] fs-[.8rem] fw-[500]">{}</span>SHCSS</a>
+<nav aria-label="Main" class="d-[flex] g-[.15rem] ml-[auto] ovx-[auto] scrollbarWidth-[none] webkit-scrollbar:d-[none] mobile:ord-[3] mobile:w-[100%] mobile:ml-[0]">
+<a class="nav-link d-[block] td-[none] c-[var(--mut)] fs-[.9rem] fw-[500] p-[.4rem_.8rem] rad-[8px] ws-[nowrap] tr-[color_.2s,background-color_.2s] hover:c-[var(--fg)]" href="#features">Features</a><a class="nav-link d-[block] td-[none] c-[var(--mut)] fs-[.9rem] fw-[500] p-[.4rem_.8rem] rad-[8px] ws-[nowrap] tr-[color_.2s,background-color_.2s] hover:c-[var(--fg)]" href="#playground">Playground</a><a class="nav-link d-[block] td-[none] c-[var(--mut)] fs-[.9rem] fw-[500] p-[.4rem_.8rem] rad-[8px] ws-[nowrap] tr-[color_.2s,background-color_.2s] hover:c-[var(--fg)]" href="#syntax">Syntax</a><a class="nav-link d-[block] td-[none] c-[var(--mut)] fs-[.9rem] fw-[500] p-[.4rem_.8rem] rad-[8px] ws-[nowrap] tr-[color_.2s,background-color_.2s] hover:c-[var(--fg)]" href="#props">Properties</a><a class="nav-link d-[block] td-[none] c-[var(--mut)] fs-[.9rem] fw-[500] p-[.4rem_.8rem] rad-[8px] ws-[nowrap] tr-[color_.2s,background-color_.2s] hover:c-[var(--fg)]" href="#ai">AI prompt</a><a class="nav-link d-[block] td-[none] c-[var(--mut)] fs-[.9rem] fw-[500] p-[.4rem_.8rem] rad-[8px] ws-[nowrap] tr-[color_.2s,background-color_.2s] hover:c-[var(--fg)]" href="#faq">FAQ</a>
+</nav>
+<button id="theme" aria-label="Toggle dark mode" class="d-[grid] pi-[center] w-[38px] h-[38px] cur-[pointer] bc-[var(--surf)] c-[var(--fg)] bdr-[1px_solid_var(--line)] rad-[10px] tr-[transform_.3s,border-color_.2s] hover:bdc-[var(--ac)] hover:tf-[rotate(20deg)]"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+<a class="d-[inline-flex] ai-[center] g-[.5rem] cur-[pointer] td-[none] fw-[600] fs-[.95rem] c-[white] bgi-[var(--grad)] bdr-[none] rad-[12px] p-[.8rem_1.4rem] bsh-[0_8px_24px_-6px_rgba(99,60,255,.55)] tr-[transform_.25s,box-shadow_.25s] hover:tf-[translateY(-2px)] hover:bsh-[0_14px_32px_-6px_rgba(99,60,255,.7)] active:tf-[scale(.97)] p-[.55rem_1rem] mobile:d-[none]" href="https://inpsstudio.com/tools/shcss.js">Get shcss.js</a>
+</div></header>
+
+<main id="main">
+<section id="top" class="pos-[relative] ov-[hidden] p-[5.5rem_0_4rem] mobile:p-[3rem_0_2.5rem]">
+<div aria-hidden="true" class="pos-[absolute] ins-[0] pe-[none] bgi-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] bgs-[52px_52px] maskImage-[radial-gradient(ellipse_70%_60%_at_50%_30%,#000,transparent)] webkitMaskImage-[radial-gradient(ellipse_70%_60%_at_50%_30%,#000,transparent)]"></div>
+<div aria-hidden="true" class="pos-[absolute] w-[460px] h-[460px] t-[-160px] l-[-120px] rad-[50%] bc-[#3b3bf2] op-[.22] flt-[blur(90px)] pe-[none] an-[drift_18s_ease-in-out_infinite]"></div>
+<div aria-hidden="true" class="pos-[absolute] w-[380px] h-[380px] t-[40px] r-[-100px] rad-[50%] bc-[#ff5a7a] op-[.18] flt-[blur(90px)] pe-[none] an-[drift_22s_ease-in-out_-8s_infinite_reverse]"></div>
+<div class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pos-[relative] d-[grid] gtc-[1.02fr_.98fr] g-[3.5rem] ai-[center] tablet:gtc-[1fr] mobile:gtc-[1fr] mobile:g-[2.5rem]">
+<div>
+<p class="d-[inline-flex] ai-[center] g-[.6rem] m-[0_0_1.4rem] p-[.35rem_.9rem_.35rem_.7rem] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] fs-[.85rem] c-[var(--mut)] an-[rise_.8s_cubic-bezier(.2,.7,.2,1)_both]"><span class="w-[8px] h-[8px] rad-[50%] bc-[#22c55e] an-[ping_2s_infinite]"></span>Free tool by <a class="c-[var(--ac)] fw-[600] td-[none] hover:td-[underline]" href="https://inpsstudio.com">inpsStudio</a> · v1.1.0</p>
+<h1 class="ff-[var(--disp)] fw-[800] fs-[clamp(2.5rem,6vw,4.4rem)] lh-[1.02] ls-[-.035em] m-[0_0_1.2rem] textWrap-[balance] an-[rise_.9s_cubic-bezier(.2,.7,.2,1)_.08s_both]">Write CSS as class names.<br><span class="bgi-[linear-gradient(95deg,#3b3bf2,#9b4dff,#ff5a7a,#3b3bf2)] bgs-[300%_100%] webkitBackgroundClip-[text] backgroundClip-[text] webkitTextFillColor-[transparent] c-[transparent] an-[shimmer_7s_linear_infinite]">Ship zero stylesheets.</span></h1>
+<p class="c-[var(--mut)] fs-[1.15rem] maxw-[34rem] m-[0_0_1.8rem] an-[rise_.9s_cubic-bezier(.2,.7,.2,1)_.18s_both]">SHCSS (ShorthandCSS) turns classes like <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">bc-[red]</code> and <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">tablet:hover:bc-[green]</code> into real CSS at runtime. One script tag, no build step, built for developers and AI models.</p>
+<div class="d-[flex] g-[.8rem] fxw-[wrap] m-[0_0_1.6rem] an-[rise_.9s_cubic-bezier(.2,.7,.2,1)_.28s_both]"><a class="d-[inline-flex] ai-[center] g-[.5rem] cur-[pointer] td-[none] fw-[600] fs-[.95rem] c-[white] bgi-[var(--grad)] bdr-[none] rad-[12px] p-[.8rem_1.4rem] bsh-[0_8px_24px_-6px_rgba(99,60,255,.55)] tr-[transform_.25s,box-shadow_.25s] hover:tf-[translateY(-2px)] hover:bsh-[0_14px_32px_-6px_rgba(99,60,255,.7)] active:tf-[scale(.97)]" href="#playground">Try the playground <span class="tr-[transform_.25s]" aria-hidden="true">&rarr;</span></a><a class="d-[inline-flex] ai-[center] cur-[pointer] td-[none] fw-[600] fs-[.95rem] c-[var(--fg)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[12px] p-[.8rem_1.4rem] tr-[transform_.25s,border-color_.25s,background-color_.25s] hover:bdc-[var(--ac)] hover:tf-[translateY(-2px)] active:tf-[scale(.97)]" href="#ai">Get the AI prompt</a></div>
+<div class="pos-[relative] maxw-[34rem] an-[rise_.9s_cubic-bezier(.2,.7,.2,1)_.38s_both]"><pre class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)] m-[0] p-[1rem_5rem_1rem_1.1rem]"><code class="c-[inherit] ff-[inherit]">&lt;script src="https://inpsstudio.com/tools/shcss.js"&gt;&lt;/script&gt;</code></pre><button class="pos-[absolute] t-[.6rem] r-[.6rem] cur-[pointer] ff-[inherit] fs-[.78rem] fw-[600] c-[#dfe4ff] bc-[rgba(255,255,255,.08)] bdr-[1px_solid_rgba(255,255,255,.16)] rad-[8px] p-[.3rem_.7rem] tr-[background-color_.2s] hover:bc-[rgba(255,255,255,.18)]" data-copy>Copy</button></div>
+<noscript><p class="c-[var(--mut)]">SHCSS needs JavaScript enabled to apply styles and to run the demos below.</p></noscript>
+<div id="warn" class="d-[none] bc-[#fef3c7] c-[#78350f] p-[.7rem_1rem] rad-[10px] m-[1rem_0]">shcss.js did not load. Make sure <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">https://inpsstudio.com/tools/shcss.js</code> is online for the live demos to work.</div>
+</div>
+<div class="an-[rise_1s_cubic-bezier(.2,.7,.2,1)_.3s_both]">
+<div class="bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[20px] ov-[hidden] bsh-[var(--shadow)]">
+<div class="d-[flex] ai-[center] g-[.4rem] p-[.7rem_1rem] bdb-[1px_solid_var(--line)] fxw-[wrap]"><i class="w-[10px] h-[10px] rad-[50%] bc-[#ff5f57]"></i><i class="w-[10px] h-[10px] rad-[50%] bc-[#febc2e]"></i><i class="w-[10px] h-[10px] rad-[50%] bc-[#28c840]"></i><span class="ff-[var(--mono)] fs-[.78rem] c-[var(--mut)] ml-[.6rem]">button.html</span><div id="demoTabs" class="d-[flex] g-[.3rem] ml-[auto]"><button class="tab cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-v="0">Solid</button><button class="tab cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-v="1">Pill</button><button class="tab cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-v="2">Outline</button></div></div>
+<pre id="demoCode" aria-label="Live example classes" class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)] m-[0] rad-[0] bdr-[none] minh-[11.5rem] fs-[.8rem]"></pre>
+<div class="d-[grid] pi-[center] minh-[9.5rem] bc-[var(--chip)] bgi-[radial-gradient(var(--line)_1px,transparent_1px)] bgs-[16px_16px] bdt-[1px_solid_var(--line)]"><button id="demoBtn" type="button">Get started</button></div>
+</div>
+<p class="ta-[center] fs-[.82rem] c-[var(--mut)] m-[.8rem_0_0]">That button is styled live by the classes above it.</p>
+</div>
+</div>
+</section>
+
+<div class="pos-[relative] ov-[hidden] bdt-[1px_solid_var(--line)] bdb-[1px_solid_var(--line)] bc-[var(--surf)] p-[1rem_0] maskImage-[linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] webkitMaskImage-[linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]" aria-label="Highlights"><div id="track" class="d-[flex] g-[2.5rem] w-[max-content] an-[scroll-x_38s_linear_infinite] hover:anps-[paused]"><span class="fw-[600] fs-[.95rem] c-[var(--mut)] ws-[nowrap] before:ct-[''] before:d-[inline-block] before:w-[6px] before:h-[6px] before:rad-[50%] before:bgi-[var(--grad)] before:mr-[.7rem] before:va-[middle]">No build step</span><span class="fw-[600] fs-[.95rem] c-[var(--mut)] ws-[nowrap] before:ct-[''] before:d-[inline-block] before:w-[6px] before:h-[6px] before:rad-[50%] before:bgi-[var(--grad)] before:mr-[.7rem] before:va-[middle]">No dependencies</span><span class="fw-[600] fs-[.95rem] c-[var(--mut)] ws-[nowrap] before:ct-[''] before:d-[inline-block] before:w-[6px] before:h-[6px] before:rad-[50%] before:bgi-[var(--grad)] before:mr-[.7rem] before:va-[middle]">Responsive breakpoints</span><span class="fw-[600] fs-[.95rem] c-[var(--mut)] ws-[nowrap] before:ct-[''] before:d-[inline-block] before:w-[6px] before:h-[6px] before:rad-[50%] before:bgi-[var(--grad)] before:mr-[.7rem] before:va-[middle]">Every pseudo-class</span><span class="fw-[600] fs-[.95rem] c-[var(--mut)] ws-[nowrap] before:ct-[''] before:d-[inline-block] before:w-[6px] before:h-[6px] before:rad-[50%] before:bgi-[var(--grad)] before:mr-[.7rem] before:va-[middle]">Any CSS property</span><span class="fw-[600] fs-[.95rem] c-[var(--mut)] ws-[nowrap] before:ct-[''] before:d-[inline-block] before:w-[6px] before:h-[6px] before:rad-[50%] before:bgi-[var(--grad)] before:mr-[.7rem] before:va-[middle]">Built for AI models</span><span class="fw-[600] fs-[.95rem] c-[var(--mut)] ws-[nowrap] before:ct-[''] before:d-[inline-block] before:w-[6px] before:h-[6px] before:rad-[50%] before:bgi-[var(--grad)] before:mr-[.7rem] before:va-[middle]">Works with dynamic HTML</span></div></div>
+
+<section id="why" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Stop switching to a stylesheet</h2>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]">Styles normally live in one file while the markup lives in another, and every element needs a name. With SHCSS the style is the class, so what you read in the HTML is exactly what you get.</p>
+<div data-rv class="d-[grid] gtc-[1fr_1fr] g-[1.2rem] m-[2rem_0_0] mobile:gtc-[1fr]">
+<div class="bdr-[1px_dashed_var(--line)] rad-[20px] p-[1.2rem]"><h3 class="ff-[var(--disp)] fw-[600] fs-[1.15rem] m-[0_0_.8rem] c-[var(--mut)]">Traditional CSS</h3><pre class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)]"><code class="c-[inherit] ff-[inherit]">.buy {
+  background-color: #4f46e5;
+  color: #fff;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+}
+.buy:hover { background-color: #4338ca; }
+@media (max-width: 767px) {
+  .buy { width: 100%; }
+}
+
+&lt;button class="buy"&gt;Buy&lt;/button&gt;</code></pre></div>
+<div class="bc-[var(--surf)] bdr-[1px_solid_var(--ac)] rad-[20px] p-[1.2rem] bsh-[0_0_0_4px_var(--glow),var(--shadow)]"><h3 class="ff-[var(--disp)] fw-[600] fs-[1.15rem] m-[0_0_.8rem]">With SHCSS</h3><pre class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)]"><code class="c-[inherit] ff-[inherit]">&lt;button class="bc-[#4f46e5] c-[#fff]
+  p-[.6rem_1rem] rad-[8px]
+  hover:bc-[#4338ca]
+  mobile:w-[100%]"&gt;
+  Buy
+&lt;/button&gt;</code></pre></div>
+</div>
+</section>
+
+<section id="features" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Everything the stylesheet did, in the class</h2>
+<div data-rv class="d-[grid] gtc-[repeat(3,1fr)] g-[1px] bc-[var(--line)] bdr-[1px_solid_var(--line)] rad-[22px] ov-[hidden] m-[2rem_0_0] tablet:gtc-[repeat(2,1fr)] mobile:gtc-[1fr]">
+<div class="bc-[var(--surf)] p-[1.8rem] tr-[background-color_.3s] hover:bc-[var(--chip)]"><span class="d-[grid] pi-[center] w-[42px] h-[42px] rad-[12px] bc-[var(--chip)] c-[var(--ac)] m-[0_0_1rem] tr-[transform_.4s_cubic-bezier(.3,1.6,.5,1),background-color_.3s] hover:tf-[rotate(-8deg)_scale(1.12)] hover:bc-[var(--glow)]"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="m10 12 4 4m0-4-4 4"/></svg></span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Zero CSS files</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">Styles live in the markup. Nothing to name, organise or keep in sync across files.</p></div>
+<div class="bc-[var(--surf)] p-[1.8rem] tr-[background-color_.3s] hover:bc-[var(--chip)]"><span class="d-[grid] pi-[center] w-[42px] h-[42px] rad-[12px] bc-[var(--chip)] c-[var(--ac)] m-[0_0_1rem] tr-[transform_.4s_cubic-bezier(.3,1.6,.5,1),background-color_.3s] hover:tf-[rotate(-8deg)_scale(1.12)] hover:bc-[var(--glow)]"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Responsive built in</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">Prefix any class with <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">mobile:</code> or <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">tablet:</code>. Unprefixed classes are your desktop default.</p></div>
+<div class="bc-[var(--surf)] p-[1.8rem] tr-[background-color_.3s] hover:bc-[var(--chip)]"><span class="d-[grid] pi-[center] w-[42px] h-[42px] rad-[12px] bc-[var(--chip)] c-[var(--ac)] m-[0_0_1rem] tr-[transform_.4s_cubic-bezier(.3,1.6,.5,1),background-color_.3s] hover:tf-[rotate(-8deg)_scale(1.12)] hover:bc-[var(--glow)]"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 7 16 2.5-6.5L20 11z"/></svg></span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Every state and pseudo-element</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">hover, focus-visible, nth-child(), has(), ::before, ::placeholder, custom scrollbars and more.</p></div>
+<div class="bc-[var(--surf)] p-[1.8rem] tr-[background-color_.3s] hover:bc-[var(--chip)]"><span class="d-[grid] pi-[center] w-[42px] h-[42px] rad-[12px] bc-[var(--chip)] c-[var(--ac)] m-[0_0_1rem] tr-[transform_.4s_cubic-bezier(.3,1.6,.5,1),background-color_.3s] hover:tf-[rotate(-8deg)_scale(1.12)] hover:bc-[var(--glow)]"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg></span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Any CSS property</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">100+ short names for common properties. Everything else works by its camelCase name, plus custom properties.</p></div>
+<div class="bc-[var(--surf)] p-[1.8rem] tr-[background-color_.3s] hover:bc-[var(--chip)]"><span class="d-[grid] pi-[center] w-[42px] h-[42px] rad-[12px] bc-[var(--chip)] c-[var(--ac)] m-[0_0_1rem] tr-[transform_.4s_cubic-bezier(.3,1.6,.5,1),background-color_.3s] hover:tf-[rotate(-8deg)_scale(1.12)] hover:bc-[var(--glow)]"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Made for AI models</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">A copy-paste prompt makes an AI style pages with classes only, so it returns one self-contained HTML file.</p></div>
+<div class="bc-[var(--surf)] p-[1.8rem] tr-[background-color_.3s] hover:bc-[var(--chip)]"><span class="d-[grid] pi-[center] w-[42px] h-[42px] rad-[12px] bc-[var(--chip)] c-[var(--ac)] m-[0_0_1rem] tr-[transform_.4s_cubic-bezier(.3,1.6,.5,1),background-color_.3s] hover:tf-[rotate(-8deg)_scale(1.12)] hover:bc-[var(--glow)]"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M18 2v4h-4M6 22v-4h4"/></svg></span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Works with dynamic HTML</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">A MutationObserver picks up classes added later by JavaScript or a UI framework.</p></div>
+</div>
+</section>
+
+<section id="how" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">How it works</h2>
+<ol class="d-[grid] gtc-[repeat(3,1fr)] g-[2rem] lis-[none] p-[0] m-[2.2rem_0_0] mobile:gtc-[1fr]">
+<li data-rv><span class="d-[grid] pi-[center] w-[40px] h-[40px] rad-[50%] bgi-[var(--grad)] c-[white] ff-[var(--disp)] fw-[800] m-[0_0_1rem] bsh-[0_8px_20px_-6px_rgba(99,60,255,.55)]">1</span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Add the script</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">One <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">&lt;script&gt;</code> tag in your <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">&lt;head&gt;</code>.</p></li>
+<li data-rv><span class="d-[grid] pi-[center] w-[40px] h-[40px] rad-[50%] bgi-[var(--grad)] c-[white] ff-[var(--disp)] fw-[800] m-[0_0_1rem] bsh-[0_8px_20px_-6px_rgba(99,60,255,.55)]">2</span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">Write classes</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">Use <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">property-[value]</code> with optional breakpoint and state prefixes.</p></li>
+<li data-rv><span class="d-[grid] pi-[center] w-[40px] h-[40px] rad-[50%] bgi-[var(--grad)] c-[white] ff-[var(--disp)] fw-[800] m-[0_0_1rem] bsh-[0_8px_20px_-6px_rgba(99,60,255,.55)]">3</span><h3 class="ff-[var(--disp)] fw-[600] fs-[1.12rem] m-[0_0_.4rem]">CSS is generated</h3><p class="c-[var(--mut)] m-[0] fs-[.95rem]">SHCSS finds the classes and injects a single, correctly ordered <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">&lt;style&gt;</code> element.</p></li>
+</ol>
+</section>
+
+<section id="start" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Quick start</h2>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]">Add one script to <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">&lt;head&gt;</code> (no <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">defer</code>, so styles apply before first paint):</p>
+<div class="pos-[relative]"><pre class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)] p-[1.1rem_5rem_1.1rem_1.25rem]"><code class="c-[inherit] ff-[inherit]">&lt;script src="https://inpsstudio.com/tools/shcss.js"&gt;&lt;/script&gt;</code></pre><button class="pos-[absolute] t-[.6rem] r-[.6rem] cur-[pointer] ff-[inherit] fs-[.78rem] fw-[600] c-[#dfe4ff] bc-[rgba(255,255,255,.08)] bdr-[1px_solid_rgba(255,255,255,.16)] rad-[8px] p-[.3rem_.7rem] tr-[background-color_.2s] hover:bc-[rgba(255,255,255,.18)]" data-copy>Copy</button></div>
+<div class="pos-[relative]"><pre class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)]"><code class="c-[inherit] ff-[inherit]">&lt;button class="bc-[#4f46e5] c-[white] p-[.6rem_1rem] rad-[8px] bdr-[none]
+               hover:bc-[#4338ca] tablet:fs-[18px] mobile:w-[100%]"&gt;
+  Click me
+&lt;/button&gt;</code></pre><button class="pos-[absolute] t-[.6rem] r-[.6rem] cur-[pointer] ff-[inherit] fs-[.78rem] fw-[600] c-[#dfe4ff] bc-[rgba(255,255,255,.08)] bdr-[1px_solid_rgba(255,255,255,.16)] rad-[8px] p-[.3rem_.7rem] tr-[background-color_.2s] hover:bc-[rgba(255,255,255,.18)]" data-copy>Copy</button></div>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]">Classes added later by JavaScript are picked up automatically.</p>
+</section>
+
+<section id="playground" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Live playground</h2>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]">Edit the HTML on the left. The preview is a real iframe, so <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">mobile:</code> and <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">tablet:</code> respond to the width you pick.</p>
+<div class="d-[flex] g-[.4rem] fxw-[wrap] m-[1.4rem_0_.8rem]" id="presets"></div>
+<div class="d-[grid] gtc-[1fr_1fr] g-[1rem] mobile:gtc-[1fr] tablet:gtc-[1fr]">
+<textarea id="code" spellcheck="false" aria-label="HTML to preview" class="d-[block] w-[100%] h-[380px] bc-[var(--code)] c-[var(--codefg)] bdr-[1px_solid_var(--line)] rad-[16px] p-[1.1rem] ff-[var(--mono)] fs-[.82rem] lh-[1.65] resize-[vertical] tr-[border-color_.2s] focus:bdc-[var(--ac)]"></textarea>
+<div><div class="bc-[var(--chip)] bgi-[radial-gradient(var(--line)_1px,transparent_1px)] bgs-[16px_16px] rad-[16px] p-[.6rem] d-[flex] jc-[center] h-[380px] ov-[auto] bdr-[1px_solid_var(--line)]"><iframe id="out" title="preview" class="bdr-[none] bc-[white] h-[100%] w-[100%] maxw-[100%] rad-[10px] tr-[width_.5s_cubic-bezier(.2,.8,.2,1)]"></iframe></div>
+<div class="d-[flex] g-[.4rem] ai-[center] m-[.8rem_0_0]"><span class="c-[var(--mut)] fs-[.88rem] mr-[.3rem]">Width</span><button class="tab cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-w="375">Mobile</button><button class="tab cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-w="820">Tablet</button><button class="tab on cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-w="100%">Desktop</button></div></div>
+</div>
+<h3 class="ff-[var(--disp)] fw-[600] fs-[1.15rem] m-[0_0_.8rem] m-[2rem_0_.2rem]">Generated CSS</h3>
+<pre id="gen" class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)] maxh-[320px]"><code class="c-[inherit] ff-[inherit]"></code></pre>
+</section>
+
+<section id="syntax" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Syntax</h2>
+<pre class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)] fs-[1rem]"><code class="c-[inherit] ff-[inherit]">[breakpoint:][pseudo:…][pseudo-element:]property-[value]
+ tablet:   hover:             before:           bc-[red]</code></pre>
+<div class="bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[16px] ov-[auto] m-[1.4rem_0]"><table class="w-[100%] borderCollapse-[collapse] fs-[.92rem]">
+<tr><th class="ta-[left] p-[.8rem_1rem] fs-[.8rem] fw-[600] c-[var(--mut)] bdb-[1px_solid_var(--line)] bc-[var(--chip)]">Rule</th><th class="ta-[left] p-[.8rem_1rem] fs-[.8rem] fw-[600] c-[var(--mut)] bdb-[1px_solid_var(--line)] bc-[var(--chip)]">Example</th><th class="ta-[left] p-[.8rem_1rem] fs-[.8rem] fw-[600] c-[var(--mut)] bdb-[1px_solid_var(--line)] bc-[var(--chip)]">Result</th></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Shorthand + bracketed value</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">bc-[red]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">background-color:red</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Underscore = space</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">bdr-[solid_red_1px]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">border:solid red 1px</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Literal underscore</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">bgi-[url(my\_img.png)]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">url(my_img.png)</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Full name in camelCase (any CSS property)</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">fontVariationSettings-['wght'_600]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">font-variation-settings:'wght' 600</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Vendor prefixes</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">webkitBackgroundClip-[text]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">-webkit-background-clip:text</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Custom properties</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">--brand-[#e11d48]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">--brand:#e11d48</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">!important</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">!c-[red]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">color:red !important</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Breakpoint</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">tablet:bc-[blue]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">applies at 768–1023px</td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Breakpoint + state</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">tablet:hover:bc-[green]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">breakpoint first, then pseudo</td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Functions with args</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">nth-child(2n_+_1):bc-[#eee]</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">:nth-child(2n + 1)</code></td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Pseudo-element content</td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">before:ct-['★_']</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">::before{content:'★ '}</code></td></tr>
+</table></div>
+<h3 class="ff-[var(--disp)] fw-[600] fs-[1.15rem] m-[0_0_.8rem] m-[2rem_0_.4rem]">Breakpoints</h3>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">mobile:</code> = <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">(max-width: 767px)</code>. <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">tablet:</code> = <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">(min-width: 768px) and (max-width: 1023px)</code>. Classes with no prefix always apply, so they act as your desktop default and mobile/tablet override them. Change them before the script loads:</p>
+<pre class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)]"><code class="c-[inherit] ff-[inherit]">&lt;script&gt;window.SHCSS_CONFIG = { breakpoints: { mobile: '(max-width: 600px)' } };&lt;/script&gt;</code></pre>
+</section>
+
+<section id="props" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Property shorthands</h2>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]">Anything not listed works too, via its camelCase full name (<code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">textWrap-[balance]</code>, <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">aspectRatio-[16/9]</code>).</p>
+<input type="search" id="q" placeholder="Filter, e.g. flex, bc, margin…" aria-label="Filter shorthands" class="d-[block] w-[100%] maxw-[28rem] m-[1.2rem_0] p-[.75rem_1rem] ff-[inherit] fs-[1rem] c-[var(--fg)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[12px] tr-[border-color_.2s,box-shadow_.2s] focus:bdc-[var(--ac)] focus:bsh-[0_0_0_4px_var(--glow)] placeholder:c-[var(--mut)]">
+<div id="propgrid" class="d-[grid] gtc-[repeat(auto-fill,minmax(270px,1fr))] g-[1rem]"></div>
+</section>
+
+<section id="variants" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Variants</h2>
+<div id="vargrid" class="d-[grid] gtc-[repeat(auto-fill,minmax(270px,1fr))] g-[1rem] m-[1.6rem_0_0]"></div>
+<h3 class="ff-[var(--disp)] fw-[600] fs-[1.15rem] m-[0_0_.8rem] m-[2.2rem_0_.4rem]">Good to know</h3>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]">Order variants as breakpoint, then pseudo-classes, then one pseudo-element last. <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">::before</code> and <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">::after</code> need <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">ct-['']</code> to render. <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">@keyframes</code> cannot be written as a class: define them in a small <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">&lt;style&gt;</code> and reference them with <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">an-[spin_1s_linear_infinite]</code>. Pseudo-classes carry higher specificity than plain classes, so <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">hover:</code> still wins over a <code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">mobile:</code> base style.</p>
+</section>
+
+<section id="ai" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">AI prompt</h2>
+<p class="c-[var(--mut)] maxw-[44rem] m-[.5rem_0_1rem]">Paste this into an AI model's system prompt or conversation so it styles pages with SHCSS instead of generating CSS files.</p>
+<div class="d-[flex] g-[.4rem] m-[1.2rem_0_.4rem]"><button class="tab on cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-p="full">Full</button><button class="tab cur-[pointer] ff-[inherit] fs-[.85rem] fw-[600] c-[var(--mut)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[999px] p-[.4rem_.9rem] tr-[all_.2s] hover:c-[var(--fg)] hover:bdc-[var(--ac)]" data-p="short">Compact</button></div>
+<div class="pos-[relative]"><button class="pos-[absolute] t-[.6rem] r-[.6rem] cur-[pointer] ff-[inherit] fs-[.78rem] fw-[600] c-[#dfe4ff] bc-[rgba(255,255,255,.08)] bdr-[1px_solid_rgba(255,255,255,.16)] rad-[8px] p-[.3rem_.7rem] tr-[background-color_.2s] hover:bc-[rgba(255,255,255,.18)]" id="cp">Copy</button><pre id="prompt" class="ff-[var(--mono)] fs-[.84rem] lh-[1.7] bc-[var(--code)] c-[var(--codefg)] rad-[14px] p-[1.1rem_1.25rem] m-[.7rem_0] ovx-[auto] ws-[pre-wrap] wb-[break-word] bdr-[1px_solid_var(--line)] maxh-[460px] ovy-[auto] p-[1.1rem_5rem_1.1rem_1.25rem]"><code class="c-[inherit] ff-[inherit]"></code></pre></div>
+</section>
+
+<section id="api" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">JavaScript API</h2>
+<div class="bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[16px] ov-[auto] m-[1.4rem_0] m-[1.6rem_0_1rem]"><table class="w-[100%] borderCollapse-[collapse] fs-[.92rem]">
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">SHCSS.refresh()</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Rescan the document (normally automatic).</td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">SHCSS.css()</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Returns the generated CSS string.</td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">SHCSS.props</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">The shorthand → property map.</td></tr>
+<tr><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]"><code class="ff-[var(--mono)] fs-[.84em] bc-[var(--chip)] bdr-[1px_solid_var(--line)] rad-[6px] p-[.08rem_.4rem] c-[var(--fg)]">SHCSS.extend({ x: 'css-property' })</code></td><td class="ta-[left] va-[top] p-[.75rem_1rem] bdb-[1px_solid_var(--line)]">Add your own shorthands.</td></tr>
+</table></div>
+<p class="c-[var(--mut)] fs-[.9rem]">SHCSS v1.1.0 · <a class="c-[var(--ac)]" href="https://inpsstudio.com/tools/shcss.js">inpsstudio.com/tools/shcss.js</a></p>
+</section>
+
+<section id="faq" class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[5rem] pb-[5rem] mobile:pt-[3.5rem] mobile:pb-[3.5rem]">
+<h2 class="ff-[var(--disp)] fw-[800] fs-[clamp(1.9rem,4.2vw,2.8rem)] lh-[1.1] ls-[-.03em] m-[0_0_.8rem] textWrap-[balance]">Frequently asked questions</h2>
+<div class="m-[1.6rem_0_0] maxw-[820px]">
+<details class="bdb-[1px_solid_var(--line)]"><summary class="d-[flex] ai-[center] jc-[space-between] g-[1rem] cur-[pointer] p-[1.2rem_0] c-[var(--fg)] tr-[color_.2s] hover:c-[var(--ac)]"><h3 class="m-[0] fs-[1.08rem] fw-[600]">What is SHCSS?</h3><span class="plus d-[grid] pi-[center] fxs-[0] w-[28px] h-[28px] rad-[50%] bc-[var(--chip)] c-[var(--fg)] fs-[1.1rem] tr-[transform_.35s_cubic-bezier(.3,1.4,.5,1),background-color_.25s]">+</span></summary><p class="m-[0] p-[0_0_1.3rem] c-[var(--mut)] maxw-[46rem]">SHCSS (ShorthandCSS) is a small JavaScript file that reads shorthand class names such as bc-[red] or tablet:hover:bc-[green] and turns them into real CSS at runtime, so you don't have to write or maintain a stylesheet.</p></details>
+<details class="bdb-[1px_solid_var(--line)]"><summary class="d-[flex] ai-[center] jc-[space-between] g-[1rem] cur-[pointer] p-[1.2rem_0] c-[var(--fg)] tr-[color_.2s] hover:c-[var(--ac)]"><h3 class="m-[0] fs-[1.08rem] fw-[600]">How do I install SHCSS?</h3><span class="plus d-[grid] pi-[center] fxs-[0] w-[28px] h-[28px] rad-[50%] bc-[var(--chip)] c-[var(--fg)] fs-[1.1rem] tr-[transform_.35s_cubic-bezier(.3,1.4,.5,1),background-color_.25s]">+</span></summary><p class="m-[0] p-[0_0_1.3rem] c-[var(--mut)] maxw-[46rem]">Add one script tag to the head of your page: &lt;script src="https://inpsstudio.com/tools/shcss.js"&gt;&lt;/script&gt;. Don't use defer, so styles apply before the first paint. There is no build step and no dependency.</p></details>
+<details class="bdb-[1px_solid_var(--line)]"><summary class="d-[flex] ai-[center] jc-[space-between] g-[1rem] cur-[pointer] p-[1.2rem_0] c-[var(--fg)] tr-[color_.2s] hover:c-[var(--ac)]"><h3 class="m-[0] fs-[1.08rem] fw-[600]">How do breakpoints work?</h3><span class="plus d-[grid] pi-[center] fxs-[0] w-[28px] h-[28px] rad-[50%] bc-[var(--chip)] c-[var(--fg)] fs-[1.1rem] tr-[transform_.35s_cubic-bezier(.3,1.4,.5,1),background-color_.25s]">+</span></summary><p class="m-[0] p-[0_0_1.3rem] c-[var(--mut)] maxw-[46rem]">Prefix any class with mobile: (up to 767px) or tablet: (768px to 1023px). Classes with no prefix always apply and act as your desktop default. You can change both breakpoints with window.SHCSS_CONFIG before the script loads.</p></details>
+<details class="bdb-[1px_solid_var(--line)]"><summary class="d-[flex] ai-[center] jc-[space-between] g-[1rem] cur-[pointer] p-[1.2rem_0] c-[var(--fg)] tr-[color_.2s] hover:c-[var(--ac)]"><h3 class="m-[0] fs-[1.08rem] fw-[600]">What if a CSS property has no shorthand?</h3><span class="plus d-[grid] pi-[center] fxs-[0] w-[28px] h-[28px] rad-[50%] bc-[var(--chip)] c-[var(--fg)] fs-[1.1rem] tr-[transform_.35s_cubic-bezier(.3,1.4,.5,1),background-color_.25s]">+</span></summary><p class="m-[0] p-[0_0_1.3rem] c-[var(--mut)] maxw-[46rem]">Use the full property name in camelCase, for example aspectRatio-[16/9] or textWrap-[balance]. Vendor prefixes (webkitBackgroundClip-[text]) and custom properties (--brand-[#e11d48]) work too.</p></details>
+<details class="bdb-[1px_solid_var(--line)]"><summary class="d-[flex] ai-[center] jc-[space-between] g-[1rem] cur-[pointer] p-[1.2rem_0] c-[var(--fg)] tr-[color_.2s] hover:c-[var(--ac)]"><h3 class="m-[0] fs-[1.08rem] fw-[600]">Can AI models use SHCSS?</h3><span class="plus d-[grid] pi-[center] fxs-[0] w-[28px] h-[28px] rad-[50%] bc-[var(--chip)] c-[var(--fg)] fs-[1.1rem] tr-[transform_.35s_cubic-bezier(.3,1.4,.5,1),background-color_.25s]">+</span></summary><p class="m-[0] p-[0_0_1.3rem] c-[var(--mut)] maxw-[46rem]">Yes. SHCSS was designed for it. Paste the AI prompt from this page into a model's instructions and it will style pages with SHCSS classes only, producing a single HTML file with no separate CSS.</p></details>
+<details class="bdb-[1px_solid_var(--line)]"><summary class="d-[flex] ai-[center] jc-[space-between] g-[1rem] cur-[pointer] p-[1.2rem_0] c-[var(--fg)] tr-[color_.2s] hover:c-[var(--ac)]"><h3 class="m-[0] fs-[1.08rem] fw-[600]">Does SHCSS work with dynamically added elements?</h3><span class="plus d-[grid] pi-[center] fxs-[0] w-[28px] h-[28px] rad-[50%] bc-[var(--chip)] c-[var(--fg)] fs-[1.1rem] tr-[transform_.35s_cubic-bezier(.3,1.4,.5,1),background-color_.25s]">+</span></summary><p class="m-[0] p-[0_0_1.3rem] c-[var(--mut)] maxw-[46rem]">Yes. SHCSS watches the document with a MutationObserver, so classes added later by JavaScript or a UI framework are picked up and styled automatically. The one thing a class cannot express is @keyframes, which still needs a small style block.</p></details>
+</div>
+</section>
+
+<section class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] pt-[1rem] pb-[5rem]">
+<div data-rv class="pos-[relative] ov-[hidden] bc-[#0c1020] c-[#eceffd] rad-[28px] p-[3.5rem_3rem] mobile:p-[2.2rem_1.4rem]">
+<div aria-hidden="true" class="pos-[absolute] w-[420px] h-[420px] r-[-120px] t-[-160px] rad-[50%] bgi-[var(--grad)] op-[.55] flt-[blur(80px)] an-[drift_16s_ease-in-out_infinite]"></div>
+<div class="pos-[relative]"><h2 class="ff-[var(--disp)] fs-[clamp(1.9rem,4.5vw,3rem)] lh-[1.08] ls-[-.03em] fw-[800] m-[0_0_.8rem] maxw-[22ch]">One script tag and your page styles itself.</h2>
+<p class="c-[#b4bde0] maxw-[34rem] m-[0_0_1.6rem]">Free, no build step, no dependencies. Open the playground and watch your first class turn into CSS.</p>
+<div class="d-[flex] g-[.8rem] fxw-[wrap]"><a class="d-[inline-flex] ai-[center] g-[.5rem] cur-[pointer] td-[none] fw-[600] fs-[.95rem] c-[white] bgi-[var(--grad)] bdr-[none] rad-[12px] p-[.8rem_1.4rem] bsh-[0_8px_24px_-6px_rgba(99,60,255,.55)] tr-[transform_.25s,box-shadow_.25s] hover:tf-[translateY(-2px)] hover:bsh-[0_14px_32px_-6px_rgba(99,60,255,.7)] active:tf-[scale(.97)]" href="#playground">Try the playground</a><a class="d-[inline-flex] ai-[center] cur-[pointer] td-[none] fw-[600] fs-[.95rem] c-[var(--fg)] bc-[var(--surf)] bdr-[1px_solid_var(--line)] rad-[12px] p-[.8rem_1.4rem] tr-[transform_.25s,border-color_.25s,background-color_.25s] hover:bdc-[var(--ac)] hover:tf-[translateY(-2px)] active:tf-[scale(.97)] bc-[transparent] c-[white] bdc-[rgba(255,255,255,.3)] hover:bc-[rgba(255,255,255,.1)]" href="https://inpsstudio.com/tools/shcss.js">Download shcss.js</a></div></div>
+</div>
+</section>
+</main>
+
+<footer class="bdt-[1px_solid_var(--line)] bc-[var(--surf)] p-[2.5rem_0] c-[var(--mut)] fs-[.92rem]"><div class="maxw-[1120px] m-[0_auto] pl-[1.5rem] pr-[1.5rem] mobile:pl-[1rem] mobile:pr-[1rem] d-[flex] fxw-[wrap] g-[2rem] jc-[space-between]">
+<div><b class="ff-[var(--disp)] c-[var(--fg)] fs-[1.15rem]">SHCSS</b> by <a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="https://inpsstudio.com">inpsStudio</a><p class="m-[.4rem_0]">Free ShorthandCSS runtime. v1.1.0</p></div>
+<div><p class="m-[.3rem_0]"><a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="https://inpsstudio.com/tools/shcss.js">shcss.js</a> · <a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="#playground">Playground</a> · <a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="#ai">AI prompt</a></p><p class="m-[.3rem_0]"><a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="https://inpsstudio.com/projects">Projects</a> · <a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="https://inpsstudio.com/about">About</a> · <a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="https://inpsstudio.com/assets/texts/LICENSE.txt">License</a></p></div>
+<div><p class="m-[.3rem_0]"><a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="mailto:contact@inpsstudio.com">contact@inpsstudio.com</a></p><p class="m-[.3rem_0]"><a class="c-[var(--mut)] tr-[color_.2s] hover:c-[var(--ac)]" href="https://github.com/isaiahnoelpulidosalazar" rel="noopener">GitHub</a></p><p class="m-[.3rem_0]">&copy; <span id="yr">2026</span> inpsStudio</p></div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
